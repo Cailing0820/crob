@@ -1,0 +1,35 @@
+<%@ page import="javax.servlet.http.*" %>
+<%@ page contentType="text/html; charset=UTF-8" %>
+
+<%
+Cookie[] cookies = request.getCookies();
+String managerCheck = null;  // 
+
+if (cookies != null) {
+    for (Cookie cookie : cookies) {
+        if ("adminCheck".equals(cookie.getName())) { 
+            managerCheck = cookie.getValue();
+        }
+    }
+}
+
+if (managerCheck == null) {  
+    out.println("<script>");
+    out.println("alert('尚未登入管理員，將跳轉至登入頁面');");
+    out.println("window.location.href='login.jsp';"); 
+    out.println("</script>");
+}
+%>
+<%
+String adminSessionCheck = (String) session.getAttribute("admin");
+if (adminSessionCheck == null || adminSessionCheck.trim().isEmpty()) {
+%>
+    <script>
+        alert("登入已逾時，請重新登入！");
+        window.location.href = "login.jsp";
+    </script>
+    <%
+        return;
+    }
+    %>
+
